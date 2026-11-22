@@ -31,20 +31,23 @@ public class Vehicule {
     @Enumerated(value = EnumType.STRING)
     private StatutVehicule statut;
 
-    @JsonManagedReference("vehicule-equipements")
-    @ManyToMany
-    List<Equipement> equipements;
+
+
+    @ManyToMany(cascade = CascadeType.PERSIST)
+    List<Equipement> equipements =  new ArrayList<>();
 
     @JsonBackReference("agence-vehicules")
     @ManyToOne
     Agence agence;
 
+    @OneToMany(mappedBy = "vehicule", fetch = FetchType.LAZY, cascade = CascadeType.PERSIST)
     @JsonManagedReference("vehicule-maintenances")
-    @OneToMany(
-            mappedBy = "vehicule",
-            cascade = CascadeType.PERSIST,
-            fetch = FetchType.LAZY
-    )
-    private List<Maintenance> maintenances = new ArrayList<>();
+    @ToString.Exclude
+    private List<Maintenance> maintenances ;
+
+    @OneToMany(mappedBy = "vehicule", fetch = FetchType.LAZY)
+    @JsonManagedReference("vehicule-reservations")
+    @ToString.Exclude
+    private List<Reservation> reservations ;
 
 }

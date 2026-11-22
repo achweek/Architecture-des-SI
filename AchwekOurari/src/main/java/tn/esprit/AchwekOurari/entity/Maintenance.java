@@ -23,7 +23,9 @@ public class Maintenance {
     private LocalDate dateFin;
     private String description;
 
+    @ManyToOne(fetch = FetchType.LAZY)
     @JsonBackReference("vehicule-maintenances")
-    @ManyToOne
-    Vehicule vehicule;
+    @JoinColumn(name = "id_vehicule")
+    @ToString.Exclude
+    private Vehicule vehicule ;
 }

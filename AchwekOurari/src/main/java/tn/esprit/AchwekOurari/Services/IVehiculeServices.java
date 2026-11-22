@@ -10,4 +10,10 @@ public interface IVehiculeServices {
     Vehicule update(Vehicule vehicule);
     void deleteById(Long id);
     List<Vehicule> getAll();
+    Vehicule assignToAgence(Long idVehicule,Long idAgence);
+    Vehicule assignToEquipements(Long idVehicule, Long idEquipemnts);
+    Vehicule UnassignToAgence(Long idVehicule,Long idAgence);
+    Vehicule UnassignToEquipements(Long idVehicule, Long idEquipemnts);
+
+    Vehicule addVehiculeAndAssignToAgence(Vehicule vehicule, Long idAgence);
 }

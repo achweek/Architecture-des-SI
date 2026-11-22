@@ -5,6 +5,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.AchwekOurari.Repository.IMaintenanceRepository;
 import tn.esprit.AchwekOurari.Services.IMaintenanceServices;
+import tn.esprit.AchwekOurari.WebController.dto.MaintenanceDTO;
+import tn.esprit.AchwekOurari.WebController.dto.MaintenanceMapper;
 import tn.esprit.AchwekOurari.entity.Maintenance;
 
 import java.util.List;
@@ -14,10 +16,12 @@ import java.util.List;
 public class MaintenanceServiceImpl implements IMaintenanceServices {
 
     private final IMaintenanceRepository iMaintenanceRepository;
-
+    private final MaintenanceMapper maintenanceMapper;
     @Override
-    public Maintenance getById(Long id) {
-        return iMaintenanceRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("maintenance not found"));
+    public MaintenanceDTO getById(Long id) {
+
+        Maintenance maintenance = iMaintenanceRepository.findById(id).orElseThrow(() -> new RuntimeException("ex"));
+        return maintenanceMapper.toDto(maintenance);
     }
 
     @Override

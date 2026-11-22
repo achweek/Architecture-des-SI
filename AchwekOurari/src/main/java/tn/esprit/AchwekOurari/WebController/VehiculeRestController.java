@@ -67,4 +67,9 @@ public class VehiculeRestController {
         return iVehiculeServices.UnassignToEquipements(idVehicule, idEquipement);
 
     }
+    @PostMapping("/addVehiculeAndAssignToAgence/{idAgence}")
+    Vehicule addVehicule(@RequestBody Vehicule vehicule, @PathVariable Long idAgence)
+    {
+        return iVehiculeServices.addVehiculeAndAssignToAgence(vehicule,idAgence);
+    }
 }

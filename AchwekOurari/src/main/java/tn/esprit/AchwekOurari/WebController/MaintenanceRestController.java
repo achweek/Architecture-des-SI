@@ -5,6 +5,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.AchwekOurari.Services.IMaintenanceServices;
+import tn.esprit.AchwekOurari.WebController.dto.MaintenanceDTO;
 import tn.esprit.AchwekOurari.entity.Maintenance;
 
 import java.util.List;
@@ -25,7 +26,7 @@ public class MaintenanceRestController {
 
     @Operation(summary = "Récupérer une maintenance par ID", description = "Retourne les détails d'une opération de maintenance spécifique")
     @GetMapping("/get/{id}")
-    public Maintenance getById(@PathVariable Long id) {
+    public MaintenanceDTO getById(@PathVariable Long id) {
         return iMaintenanceServices.getById(id);
     }
 
