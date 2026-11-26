@@ -1,7 +1,9 @@
 package tn.esprit.AchwekOurari.Services;
 
+import tn.esprit.AchwekOurari.entity.CategorieVehicule;
 import tn.esprit.AchwekOurari.entity.Vehicule;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public interface IVehiculeServices {
@@ -16,4 +18,6 @@ public interface IVehiculeServices {
     Vehicule UnassignToEquipements(Long idVehicule, Long idEquipemnts);
 
     Vehicule addVehiculeAndAssignToAgence(Vehicule vehicule, Long idAgence);
+    List<Vehicule> getaLLbYcategorie(CategorieVehicule categorie );
+    List<Vehicule> getAllByCategorieAndTarif(CategorieVehicule categorie, BigDecimal min, BigDecimal max);
 }

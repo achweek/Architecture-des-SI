@@ -5,8 +5,10 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.AchwekOurari.Services.IVehiculeServices;
+import tn.esprit.AchwekOurari.entity.CategorieVehicule;
 import tn.esprit.AchwekOurari.entity.Vehicule;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Tag(name = "Gestion des Véhicules", description = "Web Services REST pour la gestion du parc automobile")
@@ -72,4 +74,13 @@ public class VehiculeRestController {
     {
         return iVehiculeServices.addVehiculeAndAssignToAgence(vehicule,idAgence);
     }
+    @GetMapping("Listbycategorie/{categorie}")
+    List<Vehicule> afficherVehicules(@PathVariable CategorieVehicule categorie){
+        return iVehiculeServices.getaLLbYcategorie(categorie);
+    }
+    @GetMapping("ListbycategorieAndTarif/{categorie}/{min}/{max}")
+    List<Vehicule> afficherVehiculesParTarif(@PathVariable CategorieVehicule categorie, @PathVariable BigDecimal min, @PathVariable BigDecimal max ){
+        return iVehiculeServices.getAllByCategorieAndTarif(categorie,min,max);
+    }
+
 }

@@ -8,9 +8,11 @@ import tn.esprit.AchwekOurari.Repository.IEquipementRepository;
 import tn.esprit.AchwekOurari.Repository.IVehiculeRepository;
 import tn.esprit.AchwekOurari.Services.IVehiculeServices;
 import tn.esprit.AchwekOurari.entity.Agence;
+import tn.esprit.AchwekOurari.entity.CategorieVehicule;
 import tn.esprit.AchwekOurari.entity.Equipement;
 import tn.esprit.AchwekOurari.entity.Vehicule;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -89,5 +91,19 @@ public class VehiculeServiceImpl implements IVehiculeServices {
         vehicule.setAgence(agence);
         //save ajouter vehicule + ses equipement a l aide du cascade
         return iVehiculeRepository.save(vehicule);
+    }
+
+    @Override
+    public List<Vehicule> getaLLbYcategorie(CategorieVehicule categorie) {
+        return List.of();
+    }
+
+    @Override
+    public List<Vehicule> getAllByCategorieAndTarif(CategorieVehicule categorie, BigDecimal min, BigDecimal max) {
+        return iVehiculeRepository.findByCategorieAndTarifJournalierBetween(categorie, min, max);
+    }
+
+    public List<Vehicule> getAllBycategorie(CategorieVehicule categorie){
+        return iVehiculeRepository.findByCategorie(categorie);
     }
 }
