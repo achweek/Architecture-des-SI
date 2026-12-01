@@ -1,6 +1,6 @@
 # TP Véhicule — DTO, MapStruct, Bean Validation, Keywords & Jointures JPQL
 
-Projet **AutoLoc** (`AchwekOurari`) — Travaux Pratiques : *DTO Vehicule avec MapStruct, méthodes Keywords, jointures et validation*.
+
 
 - **URL Swagger UI** : `http://localhost:8081/api/swagger-ui/index.html`
 - **Base URL API** : `http://localhost:8081/api/vehicules`
