@@ -53,4 +53,5 @@ public interface IVehiculeServices {
     List<VehiculeResumeDTO> findEnMaintenanceLe(LocalDate date);
     VehiculeResponseDTO findByIdAvecEquipements(Long id);
     List<NbVehiculesAgenceDTO> compterParAgence();
+    void Alert();
 }
